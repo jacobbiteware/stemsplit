@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+demucs
+yt-dlp
+python-multipart
+aiofiles
+torch
+torchaudio
+scipy
+numpy

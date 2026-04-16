@@ -1,0 +1,56 @@
+{
+  "name": "stemsplit",
+  "version": "1.0.0",
+  "description": "AI-powered stem separator",
+  "main": "electron/main.js",
+  "private": true,
+  "scripts": {
+    "electron:dev": "electron .",
+    "electron:build": "electron-builder",
+    "frontend:dev": "cd frontend && npm run dev",
+    "frontend:build": "cd frontend && npm run build",
+    "dev": "concurrently \"npm run frontend:dev\" \"wait-on http://localhost:5173 && npm run electron:dev\"",
+    "build": "npm run frontend:build && npm run electron:build"
+  },
+  "build": {
+    "appId": "com.stemsplit.app",
+    "productName": "StemSplit",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "extraResources": [
+      {
+        "from": "backend-dist/",
+        "to": "backend",
+        "filter": ["**/*"]
+      }
+    ],
+    "files": [
+      "electron/**/*",
+      "frontend/dist/**/*",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "electron": "^29.1.0",
+    "electron-builder": "^24.13.1",
+    "wait-on": "^7.2.0"
+  }
+}
